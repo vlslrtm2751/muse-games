@@ -8,7 +8,7 @@
    with no edits. All paths are relative. */
 'use strict';
 
-var CACHE = 'shoot-high-school-v1';
+var CACHE = 'shoot-high-school-v2';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 

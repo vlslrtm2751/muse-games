@@ -31,6 +31,13 @@
   --red:#e8452c; --green:#159947; --pitch:#1d9e4b; --pitch2:#178a40;
   --shadow:0 14px 34px rgba(11,42,74,.16);
   --radius:18px;
+  /* 하단 안전 여백: 기기 안전 영역과 호스트 하단 바 중 큰 값 */
+  --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+/* 삼성브라우저·엣지처럼 env(safe-area-inset-bottom)이 0으로 읽히는 기기에서도
+   갤럭시 가상버튼 바에 하단 UI가 가려지지 않도록 터치 좁은 화면(가로 폰 포함)은 최소 48px 보장 */
+@media (pointer:coarse) and (max-width:900px), (pointer:coarse) and (max-height:520px){
+  :root{--safe-bottom:max(48px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -45,8 +52,8 @@ html,body{margin:0;padding:0}
 body{
   font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;
   background:var(--bg);color:var(--ink);
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  min-height:100dvh;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:var(--safe-bottom);
+  min-height:100vh;min-height:100dvh;word-break:keep-all;overflow-wrap:break-word;
 }
 body.matching{overflow:hidden;padding-bottom:0}
 body.matching #app{display:none}
@@ -240,7 +247,7 @@ p{margin:0}
   .strategy-board{grid-template-columns:1fr}
   .board-pitch{max-width:260px;margin:0 auto;width:100%}
 }
-.sticky-cta{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:20px;z-index:5}
+.sticky-cta{position:sticky;bottom:calc(12px + var(--safe-bottom));margin-top:20px;z-index:5}
 .sticky-cta .btn{width:100%;font-size:19px;padding:16px;border-radius:16px}
 .squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 
@@ -259,7 +266,7 @@ p{margin:0}
 .tie .pens{font-size:11.5px;color:var(--muted);text-align:right}
 
 /* ---------- MATCH ---------- */
-#screen-match{display:none;height:100dvh;flex-direction:column;background:#06283f}
+#screen-match{display:none;height:100vh;height:100dvh;flex-direction:column;background:#06283f}
 #screen-match.active{display:flex}
 .scorebug{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:8px 10px;flex:none}
 .scorebug .icon-btn{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;
@@ -321,7 +328,7 @@ p{margin:0}
 .sub-item .stam{margin-left:auto;font-size:12px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
 .sub-item .stam.low{color:var(--red)}
 .control-bar{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;
-  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding:10px 14px calc(10px + var(--safe-bottom))}
 .joy{width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);
   position:relative;flex:none;touch-action:none}
 .joy .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:var(--yellow);
@@ -352,12 +359,12 @@ body.manager-mode .manager-bar{display:flex}
 
 /* ---------- MODALS / RESULT ---------- */
 .modal{position:fixed;inset:0;background:rgba(4,16,31,.66);display:none;align-items:center;justify-content:center;
-  padding:18px;z-index:50}
+  padding:18px 18px calc(18px + var(--safe-bottom));z-index:50}
 .modal.open{display:flex}
 /* 도움말·확인 창은 일시정지 창 위에서 열리고, 닫으면 일시정지로 돌아온다 */
 #modal-help,#modal-confirm{z-index:60}
 .modal-card{--mp:26px;background:var(--panel);color:var(--ink);border-radius:22px;border:2px solid var(--navy);
-  max-width:520px;width:100%;max-height:88dvh;overflow-y:auto;padding:var(--mp);box-shadow:var(--shadow)}
+  max-width:520px;width:100%;max-height:88vh;max-height:min(88dvh,calc(100dvh - 36px - var(--safe-bottom)));overflow-y:auto;padding:var(--mp);box-shadow:var(--shadow)}
 /* 일시정지 재개 버튼은 전략판을 스크롤해도 상단에 붙어 있다 */
 .pause-resume-bar{position:sticky;top:0;z-index:3;background:var(--panel);
   margin:14px calc(-1*var(--mp)) 4px;padding:10px var(--mp);
@@ -365,7 +372,7 @@ body.manager-mode .manager-bar{display:flex}
 .pause-resume-bar .btn{width:100%;font-size:16px;padding:13px}
 /* 도움말 닫기 버튼도 스크롤 아래에 묻히지 않게 하단에 붙인다 */
 #modal-help .modal-btns{position:sticky;bottom:0;z-index:3;background:var(--panel);
-  margin:20px calc(-1*var(--mp)) calc(-1*var(--mp));padding:12px var(--mp) calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  margin:20px calc(-1*var(--mp)) calc(-1*var(--mp));padding:12px var(--mp);
   border-top:1.5px solid var(--line)}
 .modal-card h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px;margin-bottom:10px}
 .modal-card .body{line-height:1.7;font-size:15px;color:var(--muted)}
@@ -470,7 +477,7 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
   .lineup-wrap{grid-template-columns:1fr}
   .lineup-pitch{max-width:360px;margin:0 auto;width:100%}
   .side-panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:40;transform:translateX(105%);
-    visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:var(--shadow);padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:var(--shadow);padding-bottom:calc(20px + var(--safe-bottom))}
   .side-panel.open{transform:none;visibility:visible}
   .side-close{display:inline-flex;float:right}
   .drawer-scrim{display:block;position:fixed;inset:0;background:rgba(4,16,31,.5);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -512,8 +519,8 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
   .mode-progress .row>span:last-child,.mode-progress .row>b{text-align:right}
   .pos-card{padding:13px}
   .pos-card .pos-name{font-size:14.5px}
-  .modal{padding:12px}
-  .modal-card{--mp:18px;max-height:92dvh}
+  .modal{padding:12px 12px calc(12px + var(--safe-bottom))}
+  .modal-card{--mp:18px;max-height:92vh;max-height:min(92dvh,calc(100dvh - 24px - var(--safe-bottom)))}
   .scorebug{gap:4px;padding:6px}
   .scorebug .icon-btn{width:36px;height:36px}
   .sb-team{gap:4px;font-size:12.5px}
@@ -549,7 +556,7 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
   .ticker{-webkit-line-clamp:1}
 }
 @media (max-height:520px) and (orientation:landscape){
-  .control-bar{padding-top:6px;padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .control-bar{padding-top:6px;padding-bottom:calc(6px + var(--safe-bottom))}
   .joy{width:88px;height:88px}.joy .knob{width:40px;height:40px}
   .actions{grid-template-columns:repeat(3,50px);gap:6px}
   .act-btn{width:50px;height:50px;font-size:11.5px}
@@ -559,12 +566,11 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
 </style>
 <style>
   /* PWA install */
-  :root{--safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
   #installBtn{white-space:nowrap;}
   #installNote{margin:12px 0 0;font-size:.85rem;color:#b9d2e8;word-break:keep-all;line-height:1.55;position:relative;z-index:1;}
-  #installModal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(5,18,34,.6);padding:20px;}
+  #installModal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(5,18,34,.6);padding:20px 20px calc(20px + var(--safe-bottom));}
   #installModal.open{display:flex;}
-  #installModal .sheet{background:var(--panel);color:var(--ink);border-radius:20px;max-width:460px;width:100%;max-height:86dvh;overflow-y:auto;padding:24px 22px calc(20px + var(--safe-bottom));box-shadow:0 24px 60px rgba(0,0,0,.4);}
+  #installModal .sheet{background:var(--panel);color:var(--ink);border-radius:20px;max-width:460px;width:100%;max-height:86vh;max-height:min(86dvh,calc(100dvh - 40px - var(--safe-bottom)));overflow-y:auto;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4);}
   #installModal h2{margin:0 0 12px;font-size:1.3rem;white-space:nowrap;}
   #installModal p,#installModal li{font-size:.95rem;line-height:1.6;word-break:keep-all;}
   #installModal ul{margin:8px 0;padding-left:20px;}
@@ -573,8 +579,8 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
   #installClose{width:100%;margin-top:14px;white-space:nowrap;}
   @media (max-width:380px){
     #installBtn{font-size:14px;padding:10px 12px;}
-    #installModal{padding:14px;}
-    #installModal .sheet{padding:20px 16px calc(16px + var(--safe-bottom));}
+    #installModal{padding:14px 14px calc(14px + var(--safe-bottom));}
+    #installModal .sheet{padding:20px 16px 16px;}
   }
 </style>
 </head>
