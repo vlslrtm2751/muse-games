@@ -44,9 +44,15 @@
         }
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        /* Keep focused controls clear of the Android navigation bar. */
+        scroll-padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 48px);
+      }
       body {
         margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
         background: var(--bg);
         color: var(--text);
         font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
@@ -54,6 +60,16 @@
         word-break: keep-all;
         overflow-wrap: break-word;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      /* Samsung Browser / Edge on Galaxy report env(safe-area-inset-bottom)
+         as 0 even when the virtual navigation buttons overlay the page,
+         so guarantee at least 48px of clearance on narrow touch screens.
+         This page has no fixed bottom bar or modal; the body padding lets
+         the last card, checkboxes, and footer scroll fully above the bar. */
+      @media (pointer: coarse) and (max-width: 820px) {
+        body {
+          padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 48px);
+        }
       }
       button, summary { min-height: 2.75rem; }
       main { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
