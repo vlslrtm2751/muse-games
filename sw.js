@@ -6,7 +6,7 @@
    needed when the file is copied to the root for export. */
 'use strict';
 
-var CACHE = 'ilgob-geim-bogwanham-v2';
+var CACHE = 'ilgob-geim-bogwanham-v3';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 

@@ -159,6 +159,15 @@
         font-size: 0.875rem; color: var(--dim);
       }
       .link-status .chip { border: 1px dashed var(--border); background: transparent; }
+      .play-link {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.75rem; padding: 0.625rem 1.125rem;
+        border: 1.5px solid var(--accent); border-radius: 0.75rem;
+        background: var(--surface-alt); color: var(--text);
+        font-size: 0.9375rem; font-weight: 700; line-height: 1.2;
+        text-decoration: none; white-space: nowrap;
+      }
+      .play-link:active { opacity: 0.75; }
       .note, .fixnote {
         margin: 0.75rem 0 0; padding: 0.75rem; border-radius: 0.75rem;
         background: var(--surface-alt); font-size: 0.875rem;
@@ -265,7 +274,7 @@
       <footer class="panel">
         <h2>공통 메모</h2>
         <ul>
-          <li>각 게임의 설치·플레이 링크는 아직 준비 중이에요. 공개되면 카드마다 링크가 붙어요.</li>
+          <li>각 게임 카드의 ‘플레이·설치하기’ 버튼을 누르면 해당 게임이 열려요. 게임 페이지에서도 홈 화면에 설치할 수 있어요.</li>
           <li>체크 상태는 이 기기·이 브라우저에만 저장돼요. 기기를 바꾸면 이어지지 않아요.</li>
           <li>정적 호스팅에 올릴 때는 <code>index.html</code>과 <code>assets/</code>를 그대로 두고, <code>assets/manifest-root.webmanifest</code>를 <code>manifest.webmanifest</code>로, <code>assets/sw.js</code>를 <code>sw.js</code>로 루트에 복사하면 설치·오프라인이 활성화돼요.</li>
         </ul>
@@ -282,7 +291,7 @@
 
       var GAMES = [
         {
-          id: 'toast', title: '토스트 러시', date: '2026.12.10', accent: '#e08a1e',
+          id: 'toast', path: 'toast-rush/', title: '토스트 러시', date: '2026.12.10', accent: '#e08a1e',
           tags: ['요리 시뮬레이션', '주문 러시'],
           description: '영수증으로 들어오는 주문을 받아 여러 조리대를 동시에 돌리는 요리 게임이에요. 손이 바쁠수록 머리가 먼저 움직여야 해요.',
           items: [
@@ -295,7 +304,7 @@
           ]
         },
         {
-          id: 'seoul', title: '서울 출근 러시', date: '2026.12.11', accent: '#1faa63',
+          id: 'seoul', path: 'seoul-commute/', title: '서울 출근 러시', date: '2026.12.11', accent: '#1faa63',
           tags: ['지하철 출근', '시간 압박'],
           description: '서울 지하철을 타고 아침 9시까지 회사에 도착하는 게임이에요. 환승과 인파 사이에서 길을 고르는 맛이 핵심이에요.',
           note: '2026.12.14에 2단계 루트 고도화가 승인·반영됐어요. 노원→강남 갈림길, 교통비 지갑, 날씨·요일 변수 1개가 들어갔고, 상월곡→강남 시나리오와 수유→삼성 시나리오(4호선 수유→동대문역사문화공원 환승→2호선 삼성, 총 22정거장)도 추가됐어요. 반영 내용은 시뮬레이션으로 확인한 단계이고, 실제 기기 플레이 체감은 아직 확인 전이에요.',
@@ -311,7 +320,7 @@
           ]
         },
         {
-          id: 'shoot', title: '슛! 고교 챔피언스리그', date: '2026.12.11', accent: '#6db33f',
+          id: 'shoot', path: 'soccer/', title: '슛! 고교 챔피언스리그', date: '2026.12.11', accent: '#6db33f',
           tags: ['고교 축구', '플레이 + 감독 모드'],
           description: '직접 뛰는 플레이 모드와 전술을 짜는 감독 모드가 함께 있는 고교 축구 토너먼트예요.',
           items: [
@@ -325,7 +334,7 @@
           ]
         },
         {
-          id: 'ghost', title: '고스트 프로토콜: 비 오는 서울 2087', date: '2026.12.14', accent: '#1599ad',
+          id: 'ghost', path: 'ghost-protocol/', title: '고스트 프로토콜: 비 오는 서울 2087', date: '2026.12.14', accent: '#1599ad',
           tags: ['텍스트 선택', '해킹 퍼즐', 'KR/EN'],
           description: 'CRT 터미널 화면에서 진행하는 텍스트 선택·해킹 퍼즐 게임이에요. 프롤로그와 4개 챕터, 엔딩 4종이 들어 있어요.',
           items: [
@@ -338,7 +347,7 @@
           ]
         },
         {
-          id: 'room404', title: '404호는 없습니다', date: '2026.12.14', accent: '#8c2f39',
+          id: 'room404', path: 'room-404/', title: '404호는 없습니다', date: '2026.12.14', accent: '#8c2f39',
           tags: ['공포', '고시원 야간 관리', '손전등 배터리'],
           description: '낡은 고시원의 야간 관리 대타가 사흘 밤 동안 손전등 배터리와 순찰자를 관리하며 탈출하는 공포 게임이에요. 2.5D 탑다운 탐험에 숨기·엿보기 1인칭 장면과 CCTV를 섞었고, 순찰 일지와 이름표 수집으로 엔딩이 갈려요.',
           note: '첫 화면 ‘기록•일지’ 버튼 한 줄 표시 수정과 이동 스틱·상호작용 무반응 수정을 전달했어요. 수정 내용은 시뮬레이션·터치 이벤트로 검증한 단계이고, 실제 기기에서 스틱이 움직이는지와 버튼이 한 줄로 보이는지는 아직 확인 전이에요.',
@@ -353,7 +362,7 @@
           ]
         },
         {
-          id: 'ballboy', title: '볼보이 러시: 경기의 숨은 주인공', date: '2026.12.15', accent: '#2b6cb0',
+          id: 'ballboy', path: 'ball-boy/', title: '볼보이 러시: 경기의 숨은 주인공', date: '2026.12.15', accent: '#2b6cb0',
           tags: ['볼보이 미니게임', '테니스·축구·야구·농구', '결승 메들리'],
           description: '테니스·축구·야구·농구 네 종목에서 볼보이를 맡는 미니게임 모음이에요. 종목마다 규칙이 달라서 언제 빨리 움직이고, 언제 늦추고, 언제 가만히 있어야 하는지 판단해야 하고, 네 종목을 통과하면 규칙이 계속 바뀌는 결승 메들리가 열려요. 평가는 신속·정확·눈치·환호 네 지표로 이뤄져요.',
           note: '시뮬레이션 검증과 모바일 뷰포트 조작 검증은 통과했어요. 다만 실제 기기에서의 조작감·소리·진동은 아직 확인 전이에요.',
@@ -368,7 +377,7 @@
           ]
         },
         {
-          id: 'pangpang', title: '팡팡 소다 아레나', date: '2026.12.26', accent: '#d6336c',
+          id: 'pangpang', path: 'soda-arena/', title: '팡팡 소다 아레나', date: '2026.12.26', accent: '#d6336c',
           tags: ['물풍선 아레나', '개인전·팀전', 'AI 대전'],
           description: '봄버맨·크레이지아케이드식 단판 물풍선 아레나예요. 개인전 2~8명, 팀전 2:2·3:3·4:4, AI 난이도 4단계, 테마 맵 6종, 아이템 15종이 있고, 거품에 갇히면 아군이 구출할 수 있지만 적과 닿으면 팡 하고 탈락해요.',
           items: [
@@ -430,8 +439,11 @@
         body.appendChild(el('p', 'desc', game.description));
 
         var linkStatus = el('p', 'link-status');
-        linkStatus.appendChild(el('span', 'chip', '설치·플레이 링크 준비 중'));
-        linkStatus.appendChild(el('span', null, '공개 링크가 생기면 여기에 붙어요.'));
+        var playLink = el('a', 'play-link', '플레이·설치하기');
+        playLink.href = game.path;
+        playLink.style.borderColor = game.accent;
+        playLink.setAttribute('aria-label', game.title + ' 플레이·설치하기');
+        linkStatus.appendChild(playLink);
         body.appendChild(linkStatus);
 
         if (game.note) body.appendChild(el('p', 'note', game.note));
@@ -581,7 +593,7 @@
         // is the fallback inside this bundle, where scope is limited.
         navigator.serviceWorker.register('sw.js').then(reportSwScope)
         .catch(function () {
-          return navigator.serviceWorker.register('sw.js').then(reportSwScope);
+          return navigator.serviceWorker.register("sw.js").then(reportSwScope);
         }).catch(function () {
           swStatus.textContent =
             '오프라인 캐시: 이 환경에서는 등록할 수 없어요. 정적 호스팅에 올리면 활성화돼요.';
