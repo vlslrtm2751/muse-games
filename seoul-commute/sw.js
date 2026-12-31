@@ -8,7 +8,7 @@
    with no edits. */
 'use strict';
 
-var CACHE = 'seoul-commute-rush-v1';
+var CACHE = 'seoul-commute-rush-v2';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 
