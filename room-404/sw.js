@@ -9,7 +9,7 @@
    relative, so any subfolder hosting works unchanged. */
 'use strict';
 
-var CACHE = 'room-404-pwa-v1';
+var CACHE = 'room-404-pwa-v2';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 
