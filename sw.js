@@ -6,7 +6,7 @@
    needed when the file is copied to the root for export. */
 'use strict';
 
-var CACHE = 'ilgob-geim-bogwanham-v1';
+var CACHE = 'ilgob-geim-bogwanham-v2';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 
@@ -18,7 +18,7 @@ var PRECACHE = [
   ROOT + 'assets/icon-maskable-512.png',
   ROOT + 'assets/apple-touch-icon.png',
   ROOT + 'assets/shelf.webp',
-  ROOT + 'assets/manifest.webmanifest'
+  ROOT + 'manifest.webmanifest'
 ];
 
 self.addEventListener('install', function (event) {
