@@ -1,4 +1,4 @@
-/* 일곱 게임 보관함 PWA service worker.
+/* 여덟 게임 보관함 PWA service worker.
    Works from two locations:
    - assets/sw.js  (preview bundle; scope is limited to assets/)
    - sw.js at the site root (exported static hosting; controls the page)
@@ -6,7 +6,7 @@
    needed when the file is copied to the root for export. */
 'use strict';
 
-var CACHE = 'ilgob-geim-bogwanham-v4';
+var CACHE = 'ilgob-geim-bogwanham-v5';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 
