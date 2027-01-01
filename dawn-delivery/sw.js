@@ -5,7 +5,7 @@
    페이지 루트는 이 스크립트 경로에서 유도하므로 루트로 복사해도 수정이
    필요 없다. 모든 경로는 상대 경로다. */
 'use strict';
-var CACHE = 'magcaneun-dawn-delivery-pwa-v3';
+var CACHE = 'magcaneun-dawn-delivery-pwa-v4';
 var inAssets = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ROOT = new URL(inAssets ? '../' : './', self.location.href).href;
 var PRECACHE = [
