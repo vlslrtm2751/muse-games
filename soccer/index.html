@@ -106,6 +106,12 @@ p{margin:0}
 .hero-sub{font-size:16px;line-height:1.65;color:#cfe6f7;max-width:46ch;position:relative;z-index:1}
 .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;position:relative;z-index:1}
 .hero-chips .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#e8f4fd}
+.kb-guide{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;position:relative;z-index:1;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:11px 14px;margin:0 0 18px;font-size:13.5px;font-weight:700;color:#e8f4fd;line-height:1.5}
+.kb-guide .kb-title{font-weight:900;color:var(--yellow);white-space:nowrap}
+.kb-guide span{white-space:nowrap;word-break:keep-all}
+.kb-guide kbd{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
 .hero-actions .btn{border-color:#04101f;box-shadow:0 3px 0 #04101f}
 .pitch-art{border-radius:24px;border:2px solid var(--navy);overflow:hidden;position:relative;min-height:320px;
@@ -601,6 +607,16 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
           <span class="chip">가상 팀 랭킹</span>
           <span class="chip">능력치 5종 반영</span>
         </div>
+        <div class="kb-guide" aria-label="PC 키보드 조작 안내">
+          <span class="kb-title">PC 키보드</span>
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>·화살표 이동</span>
+          <span><kbd>J</kbd> 패스·요청</span>
+          <span><kbd>K</kbd> 스루패스</span>
+          <span><kbd>L</kbd> 슛·태클</span>
+          <span><kbd>Shift</kbd> 스프린트</span>
+          <span><kbd>Space</kbd> 개인기·압박</span>
+          <span><kbd>Esc</kbd> 일시정지</span>
+        </div>
         <div class="hero-actions">
           <button class="btn" id="btn-home-bracket">대진표 보기</button>
           <button class="btn" id="btn-home-squad">우리 팀 선수단</button>
@@ -749,8 +765,9 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
           </div>
           <p class="field-label">조작법</p>
           <div class="hint-box">
-            왼쪽 조이스틱(또는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>)으로 이동하고,
-            오른쪽 버튼으로 패스·스루패스·슛·태클·스프린트를 해요.
+            왼쪽 조이스틱(PC에서는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>·화살표)으로 이동하고,
+            오른쪽 버튼(PC에서는 <kbd>J</kbd> 패스·요청 · <kbd>K</kbd> 스루패스 · <kbd>L</kbd> 슛·태클 ·
+            <kbd>Shift</kbd> 스프린트 · <kbd>Space</kbd> 개인기·압박 · <kbd>Esc</kbd> 일시정지)으로 조작해요.
             공이 없을 땐 노란 링이 <b>추천 위치</b>를 알려줘요. 표시 전용이라 무시하고 자유롭게 움직여도 되고,
             <b>패스 요청</b>으로 동료에게 공을 달라고 할 수 있어요.
             킥오프·코너킥 같은 데드볼 때는 먼저 포메이션 자리로 이동해 배치되고,
@@ -971,8 +988,8 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
         <h3>내 선수</h3>
         <div class="hint-box" id="my-player-info"></div>
         <h3>조작</h3>
-        <div class="hint-box">조이스틱 / <kbd>WASD</kbd> 이동 · <kbd>J</kbd> 패스·요청 · <kbd>K</kbd> 스루패스 ·
-          <kbd>L</kbd> 슛·태클 · <kbd>Shift</kbd> 스프린트<br>측면 깊숙이에서 패스를 누르면 크로스가 올라가요.</div>
+        <div class="hint-box">조이스틱 / <kbd>WASD</kbd>·화살표 이동 · <kbd>J</kbd> 패스·요청 · <kbd>K</kbd> 스루패스 ·
+          <kbd>L</kbd> 슛·태클 · <kbd>Shift</kbd> 스프린트 · <kbd>Space</kbd> 개인기·압박 · <kbd>Esc</kbd> 일시정지<br>측면 깊숙이에서 패스를 누르면 크로스가 올라가요.</div>
       </div>
       <h3>경기 기록</h3>
       <div class="poss-bar"><i id="poss-fill" style="width:50%"></i></div>
@@ -1024,6 +1041,8 @@ kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:
       <div><h3>플레이 모드</h3><p>왼쪽 조이스틱(키보드 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>·화살표)으로 내 선수만 움직여요.
         공을 잡으면 <b>패스</b>(<kbd>J</kbd>), <b>스루패스</b>(<kbd>K</kbd>), <b>슛</b>(<kbd>L</kbd>) 버튼이 활성화되고,
         공이 없을 땐 <b>패스 요청</b>과 <b>태클</b>로 바꿔요. <b>스프린트</b>(<kbd>Shift</kbd>)는 빠르지만 체력이 닳아요.
+        <kbd>Space</kbd>는 공을 잡으면 개인기 대시, 없을 땐 압박 홀드이고, <kbd>Esc</kbd>로 일시정지해요.
+        PC에서는 넓은 화면으로 경기장이 펼쳐지고, 감독 모드 전술·교체도 마우스로 바로 눌러 바꿀 수 있어요.
         측면 깊숙이 들어가 패스를 누르면 크로스가 올라가요. 노란 링과 화살표는 <b>추천 위치</b> 표시일 뿐이라
         무시해도 보상이나 패널티가 없고, 선수를 대신 움직이지도 않아요. 위치 가이드 버튼으로 끌 수 있어요.
         경기 전 화면에서 포메이션과 팀 성향·압박·템포를 정할 수 있고, 경기 중에도
@@ -5099,7 +5118,7 @@ showScreen("screen-home");
     window.addEventListener("load",function(){
       try{
         /* Exported hosting has sw.js at the root (controls this page, offline
-           works); this bundle only serves data:application/javascript;base64,Lyog7IqbISDqs6DqtZAg7LGU7ZS87Ja47Iqk66as6re4IFBXQSBzZXJ2aWNlIHdvcmtlci4KICAgV29ya3MgZnJvbSB0d28gbG9jYXRpb25zOgogICAtIGFzc2V0cy9zdy5qcyAgKHByZXZpZXcgYnVuZGxlOyBzY29wZSBpcyBsaW1pdGVkIHRvIGFzc2V0cy8pCiAgIC0gc3cuanMgYXQgdGhlIHNpdGUgcm9vdCAoZXhwb3J0ZWQgc3RhdGljIGhvc3Rpbmc7IGNvbnRyb2xzIHRoZSBwYWdlKQogICBFeHBvcnQ6IGNvcHkgYXNzZXRzL21hbmlmZXN0LXJvb3Qud2VibWFuaWZlc3QgdG8gbWFuaWZlc3Qud2VibWFuaWZlc3QgYW5kCiAgIGFzc2V0cy9zdy5qcyB0byBzdy5qcyBuZXh0IHRvIGluZGV4Lmh0bWwuIFRoZSBwYWdlIHJvb3QgaXMgZGVyaXZlZCBmcm9tCiAgIHRoaXMgc2NyaXB0J3Mgb3duIHBhdGgsIHNvIHN1YmZvbGRlciBob3N0aW5nIChlLmcuIHNvY2Nlci8pIHdvcmtzCiAgIHdpdGggbm8gZWRpdHMuIEFsbCBwYXRocyBhcmUgcmVsYXRpdmUuICovCid1c2Ugc3RyaWN0JzsKCnZhciBDQUNIRSA9ICdzaG9vdC1oaWdoLXNjaG9vbC12MSc7CnZhciBpbkFzc2V0cyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBuZXcgVVJMKGluQXNzZXRzID8gJy4uLycgOiAnLi8nLCBzZWxmLmxvY2F0aW9uLmhyZWYpLmhyZWY7Cgp2YXIgUFJFQ0FDSEUgPSBbCiAgUk9PVCwKICBST09UICsgJ2luZGV4Lmh0bWwnLAogIFJPT1QgKyAnYXNzZXRzL2ljb24tMTkyLnBuZycsCiAgUk9PVCArICdhc3NldHMvaWNvbi01MTIucG5nJywKICBST09UICsgJ2Fzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmcnLAogIFJPT1QgKyAnYXNzZXRzL2FwcGxlLXRvdWNoLWljb24ucG5nJywKICBST09UICsgJ2Fzc2V0cy9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgUk9PVCArICdtYW5pZmVzdC53ZWJtYW5pZmVzdCcKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGxTZXR0bGVkKAogICAgICAgIFBSRUNBQ0hFLm1hcChmdW5jdGlvbiAodXJsKSB7IHJldHVybiBjYWNoZS5hZGQodXJsKTsgfSkKICAgICAgKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoCiAgICAgICAga2V5cy5maWx0ZXIoZnVuY3Rpb24gKGspIHsgcmV0dXJuIGsgIT09IENBQ0hFOyB9KQogICAgICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KQogICAgICApOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcS5tb2RlID09PSAnbmF2aWdhdGUnKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoUk9PVCArICdpbmRleC5odG1sJywgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKFJPT1QgKyAnaW5kZXguaHRtbCcpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goUk9PVCk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK, whose scope is
+           works); this bundle only serves data:application/javascript;base64,Lyog7IqbISDqs6DqtZAg7LGU7ZS87Ja47Iqk66as6re4IFBXQSBzZXJ2aWNlIHdvcmtlci4KICAgV29ya3MgZnJvbSB0d28gbG9jYXRpb25zOgogICAtIGFzc2V0cy9zdy5qcyAgKHByZXZpZXcgYnVuZGxlOyBzY29wZSBpcyBsaW1pdGVkIHRvIGFzc2V0cy8pCiAgIC0gc3cuanMgYXQgdGhlIHNpdGUgcm9vdCAoZXhwb3J0ZWQgc3RhdGljIGhvc3Rpbmc7IGNvbnRyb2xzIHRoZSBwYWdlKQogICBFeHBvcnQ6IGNvcHkgYXNzZXRzL21hbmlmZXN0LXJvb3Qud2VibWFuaWZlc3QgdG8gbWFuaWZlc3Qud2VibWFuaWZlc3QgYW5kCiAgIGFzc2V0cy9zdy5qcyB0byBzdy5qcyBuZXh0IHRvIGluZGV4Lmh0bWwuIFRoZSBwYWdlIHJvb3QgaXMgZGVyaXZlZCBmcm9tCiAgIHRoaXMgc2NyaXB0J3Mgb3duIHBhdGgsIHNvIHN1YmZvbGRlciBob3N0aW5nIChlLmcuIHNvY2Nlci8pIHdvcmtzCiAgIHdpdGggbm8gZWRpdHMuIEFsbCBwYXRocyBhcmUgcmVsYXRpdmUuICovCid1c2Ugc3RyaWN0JzsKCnZhciBDQUNIRSA9ICdzaG9vdC1oaWdoLXNjaG9vbC12Mic7CnZhciBpbkFzc2V0cyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBuZXcgVVJMKGluQXNzZXRzID8gJy4uLycgOiAnLi8nLCBzZWxmLmxvY2F0aW9uLmhyZWYpLmhyZWY7Cgp2YXIgUFJFQ0FDSEUgPSBbCiAgUk9PVCwKICBST09UICsgJ2luZGV4Lmh0bWwnLAogIFJPT1QgKyAnYXNzZXRzL2ljb24tMTkyLnBuZycsCiAgUk9PVCArICdhc3NldHMvaWNvbi01MTIucG5nJywKICBST09UICsgJ2Fzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmcnLAogIFJPT1QgKyAnYXNzZXRzL2FwcGxlLXRvdWNoLWljb24ucG5nJywKICBST09UICsgJ2Fzc2V0cy9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgUk9PVCArICdtYW5pZmVzdC53ZWJtYW5pZmVzdCcKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGxTZXR0bGVkKAogICAgICAgIFBSRUNBQ0hFLm1hcChmdW5jdGlvbiAodXJsKSB7IHJldHVybiBjYWNoZS5hZGQodXJsKTsgfSkKICAgICAgKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoCiAgICAgICAga2V5cy5maWx0ZXIoZnVuY3Rpb24gKGspIHsgcmV0dXJuIGsgIT09IENBQ0hFOyB9KQogICAgICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KQogICAgICApOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcS5tb2RlID09PSAnbmF2aWdhdGUnKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoUk9PVCArICdpbmRleC5odG1sJywgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKFJPT1QgKyAnaW5kZXguaHRtbCcpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goUk9PVCk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK, whose scope is
            limited to assets/. Try root first, fall back to assets/. */
         navigator.serviceWorker.register("sw.js").catch(function(){
           return navigator.serviceWorker.register("sw.js");
